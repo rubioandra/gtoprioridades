@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapeo Estratégico 2026-2027 | Guanajuato y México</title>
+<style>
+  :root {
+    --azul: #2563eb;
+    --azul-claro: #60a5fa;
+    --azul-pastel: #dbeafe;
+    --morado: #6d28d9;
+    --morado-claro: #a78bfa;
+    --morado-pastel: #ede9fe;
+    --verde: #65a30d;
+    --verde-claro: #a3e635;
+    --verde-pastel: #ecfccb;
+    --gris-fondo: #f8fafc;
+    --gris-borde: #e2e8f0;
+    --gris-texto: #475569;
+    --negro: #0f172a;
+    --blanco: #ffffff;
+    --naranja: #ea580c;
+    --rojo: #dc2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--gris-fondo); color: var(--negro); line-height: 1.5; }
+  .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+  .hero { background: linear-gradient(135deg, var(--azul) 0%, var(--morado) 100%); color: white; padding: 60px 40px; border-radius: 24px; margin-bottom: 32px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); border-radius: 50%; }
+  .hero-label { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.85; margin-bottom: 16px; font-weight: 500; }
+  .hero h1 { font-size: 42px; font-weight: 700; line-height: 1.15; margin-bottom: 16px; max-width: 900px; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 700px; margin-bottom: 32px; }
+  .hero-meta { display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-meta-item { display: flex; flex-direction: column; }
+  .hero-meta-label { font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; }
+  .hero-meta-value { font-size: 16px; font-weight: 600; margin-top: 4px; }
+  .nav { background: white; border-radius: 16px; padding: 8px; margin-bottom: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-wrap: wrap; gap: 4px; position: sticky; top: 16px; z-index: 100; }
+  .nav a { padding: 10px 18px; border-radius: 10px; text-decoration: none; color: var(--gris-texto); font-size: 14px; font-weight: 500; transition: all 0.2s; cursor: pointer; }
+  .nav a:hover { background: var(--azul-pastel); color: var(--azul); }
+  .nav a.active { background: var(--azul); color: white; }
+  .section { margin-bottom: 48px; scroll-margin-top: 100px; }
+  .section-header { margin-bottom: 24px; }
+  .section-eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .eyebrow-azul { background: var(--azul-pastel); color: var(--azul); }
+  .eyebrow-morado { background: var(--morado-pastel); color: var(--morado); }
+  .eyebrow-verde { background: var(--verde-pastel); color: var(--verde); }
+  .section h2 { font-size: 32px; font-weight: 700; color: var(--negro); margin-bottom: 8px; line-height: 1.2; }
+  .section-intro { font-size: 16px; color: var(--gris-texto); max-width: 800px; line-height: 1.6; }
+  .grid { display: grid; gap: 20px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { background: white; border-radius: 20px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); border: 1px solid var(--gris-borde); }
+  .card-azul { background: var(--azul); color: white; border: none; }
+  .card-morado { background: var(--morado); color: white; border: none; }
+  .card-verde { background: var(--verde); color: white; border: none; }
+  .card-azul-pastel { background: var(--azul-pastel); border: none; }
+  .card-morado-pastel { background: var(--morado-pastel); border: none; }
+  .card-verde-pastel { background: var(--verde-pastel); border: none; }
+  .kpi-label { font-size: 13px; opacity: 0.85; margin-bottom: 8px; font-weight: 500; }
+  .kpi-value { font-size: 36px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+  .kpi-detail { font-size: 13px; opacity: 0.85; }
+  .kpi-trend { display: inline-block; background: rgba(255,255,255,0.25); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+  .card-azul-pastel .kpi-value, .card-azul-pastel .kpi-label, .card-azul-pastel .kpi-detail { color: var(--azul); }
+  .card-morado-pastel .kpi-value, .card-morado-pastel .kpi-label, .card-morado-pastel .kpi-detail { color: var(--morado); }
+  .card-verde-pastel .kpi-value, .card-verde-pastel .kpi-label, .card-verde-pastel .kpi-detail { color: var(--verde); }
+  .eje-card { background: white; border-radius: 16px; padding: 24px; border: 1px solid var(--gris-borde); border-left: 5px solid var(--azul); transition: transform 0.2s, box-shadow 0.2s; }
+  .eje-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .eje-card.morado { border-left-color: var(--morado); }
+  .eje-card.verde { border-left-color: var(--verde); }
+  .eje-card.naranja { border-left-color: var(--naranja); }
+  .eje-numero { font-size: 12px; color: var(--gris-texto); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .eje-titulo { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--negro); }
+  .eje-desc { font-size: 14px; color: var(--gris-texto); line-height: 1.5; margin-bottom: 12px; }
+  .eje-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--gris-fondo); color: var(--gris-texto); font-weight: 500; }
+  .chart-container { background: white; border-radius: 20px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); border: 1px solid var(--gris-borde); }
+  .chart-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .chart-subtitle { font-size: 13px; color: var(--gris-texto); margin-bottom: 20px; }
+  .bar-chart { display: flex; flex-direction: column; gap: 14px; }
+  .bar-row { display: grid; grid-template-columns: 200px 1fr 80px; align-items: center; gap: 12px; font-size: 13px; }
+  .bar-label { font-weight: 500; color: var(--negro); }
+  .bar-track { background: var(--gris-fondo); border-radius: 999px; height: 24px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; display: flex; align-items: center; padding-left: 12px; color: white; font-size: 11px; font-weight: 600; }
+  .bar-fill.azul { background: linear-gradient(90deg, var(--azul), var(--azul-claro)); }
+  .bar-fill.morado { background: linear-gradient(90deg, var(--morado), var(--morado-claro)); }
+  .bar-fill.verde { background: linear-gradient(90deg, var(--verde), var(--verde-claro)); }
+  .bar-value { font-weight: 600; text-align: right; color: var(--gris-texto); }
+  .fondos-table { background: white; border-radius: 20px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); border: 1px solid var(--gris-borde); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 12px 14px; background: var(--gris-fondo); color: var(--gris-texto); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid var(--gris-borde); }
+  td { padding: 14px; border-bottom: 1px solid var(--gris-borde); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--gris-fondo); }
+  .fondo-nombre { font-weight: 600; color: var(--negro); }
+  .fondo-org { font-size: 12px; color: var(--gris-texto); margin-top: 2px; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge-fed { background: var(--azul-pastel); color: var(--azul); }
+  .badge-est { background: var(--morado-pastel); color: var(--morado); }
+  .badge-int { background: var(--verde-pastel); color: var(--verde); }
+  .badge-priv { background: #fef3c7; color: #ca8a04; }
+  .ods-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .ods-item { background: white; border-radius: 12px; padding: 16px; text-align: center; border: 1px solid var(--gris-borde); transition: transform 0.2s; }
+  .ods-item:hover { transform: scale(1.04); }
+  .ods-num { font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+  .ods-name { font-size: 11px; color: var(--gris-texto); line-height: 1.3; }
+  .ods-1 { color: #e5243b; }
+  .ods-2 { color: #dda63a; }
+  .ods-3 { color: #4c9f38; }
+  .ods-4 { color: #c5192d; }
+  .ods-5 { color: #ff3a21; }
+  .ods-6 { color: #26bde2; }
+  .ods-8 { color: #a21942; }
+  .ods-9 { color: #fd6925; }
+  .ods-10 { color: #dd1367; }
+  .ods-11 { color: #fd9d24; }
+  .ods-13 { color: #3f7e44; }
+  .ods-15 { color: #56c02b; }
+  .ods-16 { color: #00689d; }
+  .ods-17 { color: #19486a; }
+  .brecha-card { background: white; border-radius: 16px; padding: 24px; border: 1px solid var(--gris-borde); border-top: 4px solid var(--rojo); }
+  .brecha-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .brecha-titulo { font-size: 17px; font-weight: 700; color: var(--negro); flex: 1; }
+  .brecha-severidad { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: #fee2e2; color: var(--rojo); font-weight: 600; white-space: nowrap; margin-left: 12px; }
+  .brecha-severidad.media { background: #fef3c7; color: #ca8a04; }
+  .brecha-dato { font-size: 24px; font-weight: 700; color: var(--rojo); margin: 8px 0; }
+  .brecha-desc { font-size: 13px; color: var(--gris-texto); line-height: 1.5; margin-bottom: 12px; }
+  .brecha-oportunidad { background: var(--verde-pastel); color: var(--verde); padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 500; }
+  .alineacion-row { display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr; align-items: center; gap: 12px; padding: 14px; background: var(--gris-fondo); border-radius: 12px; margin-bottom: 8px; font-size: 13px; }
+  .alineacion-arrow { color: var(--gris-texto); text-align: center; font-size: 18px; }
+  .alineacion-cell { padding: 10px; background: white; border-radius: 8px; border: 1px solid var(--gris-borde); }
+  .alineacion-cell strong { display: block; font-size: 12px; margin-bottom: 4px; color: var(--negro); }
+  .alineacion-cell span { font-size: 11px; color: var(--gris-texto); }
+  .footer { margin-top: 64px; padding: 32px; background: var(--negro); color: white; border-radius: 20px; text-align: center; }
+  .footer h3 { font-size: 20px; margin-bottom: 8px; }
+  .footer p { opacity: 0.7; font-size: 14px; }
+  .footer-meta { margin-top: 16px; font-size: 12px; opacity: 0.5; }
+  .ref-categoria { background: white; border-radius: 16px; padding: 24px 28px; border: 1px solid var(--gris-borde); margin-bottom: 16px; }
+  .ref-categoria-titulo { font-size: 16px; font-weight: 700; color: var(--azul); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--azul-pastel); }
+  .ref-categoria-titulo.morado { color: var(--morado); border-bottom-color: var(--morado-pastel); }
+  .ref-categoria-titulo.verde { color: var(--verde); border-bottom-color: var(--verde-pastel); }
+  .ref-categoria-titulo.naranja { color: var(--naranja); border-bottom-color: #fed7aa; }
+  .ref-list { list-style: none; padding: 0; margin: 0; }
+  .ref-list li { font-size: 13px; line-height: 1.7; color: var(--negro); padding: 10px 0 10px 28px; border-bottom: 1px solid var(--gris-borde); text-indent: -28px; }
+  .ref-list li:last-child { border-bottom: none; }
+  .ref-list a { color: var(--azul); text-decoration: none; word-break: break-word; }
+  .ref-list a:hover { text-decoration: underline; }
+  .ref-list em { font-style: italic; color: var(--gris-texto); }
+  .ref-nota { background: var(--azul-pastel); padding: 14px 18px; border-radius: 12px; font-size: 12px; color: var(--azul); margin-bottom: 24px; line-height: 1.6; }
+  .contacto-card { background: linear-gradient(135deg, var(--azul) 0%, var(--morado) 100%); color: white; border-radius: 24px; padding: 48px 40px; position: relative; overflow: hidden; }
+  .contacto-card::before { content: ''; position: absolute; bottom: -100px; left: -50px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%); border-radius: 50%; }
+  .contacto-card::after { content: ''; position: absolute; top: -80px; right: -80px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%); border-radius: 50%; }
+  .contacto-content { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .contacto-perfil h3 { font-size: 28px; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
+  .contacto-rol { font-size: 16px; opacity: 0.9; margin-bottom: 4px; }
+  .contacto-institucion { font-size: 14px; opacity: 0.8; margin-bottom: 24px; line-height: 1.5; }
+  .contacto-meta { font-size: 12px; opacity: 0.75; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 20px; line-height: 1.6; }
+  .contacto-datos { display: flex; flex-direction: column; gap: 14px; }
+  .contacto-item { background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); padding: 16px 20px; border-radius: 14px; display: flex; align-items: center; gap: 14px; transition: background 0.2s; }
+  .contacto-item:hover { background: rgba(255,255,255,0.18); }
+  .contacto-icono { width: 44px; height: 44px; background: rgba(255,255,255,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .contacto-info-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.75; margin-bottom: 2px; }
+  .contacto-info-valor { font-size: 15px; font-weight: 600; word-break: break-word; }
+  .contacto-info-valor a { color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); }
+  .contacto-info-valor a:hover { border-bottom-color: white; }
+  @media (max-width: 768px) {
+    .contacto-content { grid-template-columns: 1fr; gap: 24px; }
+    .contacto-card { padding: 32px 24px; }
+  }
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 28px; }
+    .hero { padding: 40px 24px; }
+    .bar-row { grid-template-columns: 1fr; gap: 4px; }
+    .alineacion-row { grid-template-columns: 1fr; }
+    .alineacion-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const navLinks = document.querySelectorAll('.nav a');
+  const sections = document.querySelectorAll('.section');
+
+  // Smooth scroll con compensación del nav sticky
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      const targetSection = document.getElementById(targetId);
+      if (targetSection) {
+        const navHeight = document.querySelector('.nav').offsetHeight;
+        const targetPosition = targetSection.getBoundingClientRect().top + window.pageYOffset - navHeight - 24;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Resaltar enlace activo según scroll
+  function updateActiveLink() {
+    const scrollPos = window.pageYOffset + 150;
+    let currentSection = '';
+    sections.forEach(section => {
+      if (section.offsetTop <= scrollPos) currentSection = section.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + currentSection) link.classList.add('active');
+    });
+  }
+  window.addEventListener('scroll', updateActiveLink);
+  updateActiveLink();
+});
+</script>
+
+<div class="container">
+
+<!-- PORTADA -->
+<header class="hero">
+  <div class="hero-label">REPORTE ESTRATÉGICO · 2026—2027</div>
+  <h1>Mapeo de Áreas Prioritarias y Fondos para el Desarrollo en Guanajuato y México</h1>
+  <p>Análisis de planes federales y estatales, alineación con los Objetivos de Desarrollo Sostenible, y rutas de financiamiento para proyectos con impacto social, económico y territorial.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="hero-meta-label">Horizonte</span><span class="hero-meta-value">2026 — 2027</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Cobertura</span><span class="hero-meta-value">Guanajuato + Comparativo Nacional</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Formato</span><span class="hero-meta-value">Documento de Divulgación</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Fecha</span><span class="hero-meta-value">Abril 2026</span></div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#resumen" target="_self">Resumen</a>
+  <a href="#nacional" target="_self">Plan Nacional</a>
+  <a href="#estatal" target="_self">Plan Estatal</a>
+  <a href="#alineacion" target="_self">Alineación</a>
+  <a href="#ods" target="_self">ODS</a>
+  <a href="#fondos" target="_self">Fondos</a>
+  <a href="#brechas" target="_self">Brechas</a>
+  <a href="#oportunidades" target="_self">Oportunidades</a>
+  <a href="#referencias" target="_self">Referencias</a>
+  <a href="#contacto" target="_self">Contacto</a>
+</nav>
+
+<!-- RESUMEN EJECUTIVO -->
+<section class="section" id="resumen">
+  <div class="section-header">
+    <span class="section-eyebrow eyebrow-azul">01 · Panorama General</span>
+    <h2>Resumen ejecutivo</h2>
+    <p class="section-intro">Cifras clave que enmarcan las prioridades de desarrollo y financiamiento para Guanajuato durante el bienio 2026—2027, en el contexto del Plan Nacional de Desarrollo (PND) 2025—2030 y el Programa de Gobierno de Guanajuato 2024—2030.</p>
+  </div>
+
+  <div class="grid grid-4">
+    <div class="card card-azul">
+      <div class="kpi-label">Inversión Plan México</div>
+      <div class="kpi-value">$5.6B</div>
+      <div class="kpi-detail">pesos para el sexenio 2024—2030</div>
+      <div class="kpi-trend">↑ 25% del PIB en 2026</div>
+    </div>
+    <div class="card card-morado">
+      <div class="kpi-label">Proyectos SECIHTI 2026</div>
+      <div class="kpi-value">1,900</div>
+      <div class="kpi-detail">proyectos vs. 500 en 2024</div>
+      <div class="kpi-trend">↑ 280% incremento</div>
+    </div>
+    <div class="card card-verde">
+      <div class="kpi-label">Recursos OSC Guanajuato</div>
+      <div class="kpi-value">$645M</div>
+      <div class="kpi-detail">vía Programa Tocando Corazones</div>
+      <div class="kpi-trend">2 convocatorias en 2026</div>
+    </div>
+    <div class="card card-azul-pastel">
+      <div class="kpi-label">Comunidades indígenas GTO</div>
+      <div class="kpi-value">96</div>
+      <div class="kpi-detail">localidades · 13 municipios</div>
+      <div class="kpi-trend">74,734 personas</div>
+    </div>
+  </div>
+
+  <div class="grid grid-3" style="margin-top: 20px;">
+    <div class="card card-morado-pastel">
+      <div class="kpi-label">Acuíferos sobreexplotados en GTO</div>
+      <div class="kpi-value">8 de 20</div>
+      <div class="kpi-detail">25% del total estatal en estrés hídrico crítico</div>
+    </div>
+    <div class="card card-verde-pastel">
+      <div class="kpi-label">Ejes estratégicos integrados</div>
+      <div class="kpi-value">4 + 3</div>
+      <div class="kpi-detail">PND federal: 4 generales · 3 transversales</div>
+    </div>
+    <div class="card card-azul-pastel">
+      <div class="kpi-label">Ejes Programa de Gobierno GTO</div>
+      <div class="kpi-value">6 + 3</div>
+      <div class="kpi-detail">6 estratégicos · 3 transversales</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN NACIONAL -->
+<section class="section" id="nacional">
+  <div class="section-header">
+    <span class="section-eyebrow eyebrow-azul">02 · Marco Federal</span>
+    <h2>Plan Nacional de Desarrollo 2025—2030</h2>
+    <p class="section-intro">El PND publicado en el Diario Oficial de la Federación en abril de 2025 organiza la política pública en cuatro ejes generales y tres ejes transversales, fundamentados en los 100 Compromisos del Gobierno Federal y agrupados en 14 "Repúblicas".</p>
+  </div>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 16px 0; color: var(--gris-texto);">Ejes Generales</h3>
+  <div class="grid grid-2">
+    <div class="eje-card">
+      <div class="eje-numero">Eje 1</div>
+      <div class="eje-titulo">Gobernanza con justicia y participación ciudadana</div>
+      <div class="eje-desc">Atención a las causas de la violencia, fortalecimiento de la Guardia Nacional, digitalización de trámites, autonomía del Poder Judicial y democracia participativa ampliada.</div>
+      <div class="eje-tags"><span class="tag">Seguridad</span><span class="tag">Justicia</span><span class="tag">Digitalización</span></div>
+    </div>
+    <div class="eje-card morado">
+      <div class="eje-numero">Eje 2</div>
+      <div class="eje-titulo">Desarrollo con bienestar y humanismo</div>
+      <div class="eje-desc">Educación, salud, vivienda, cultura y derechos sociales. "Por el bien de todos, primero los pobres" como principio rector del Humanismo Mexicano.</div>
+      <div class="eje-tags"><span class="tag">Educación</span><span class="tag">Salud</span><span class="tag">Vivienda</span><span class="tag">Cultura</span></div>
+    </div>
+    <div class="eje-card verde">
+      <div class="eje-numero">Eje 3</div>
+      <div class="eje-titulo">Economía moral y trabajo</div>
+      <div class="eje-desc">Plan México: nearshoring, sustitución de importaciones, polos de bienestar, soberanía agroalimentaria, energética y farmacéutica. Meta: 1.5M de empleos en manufactura especializada.</div>
+      <div class="eje-tags"><span class="tag">Nearshoring</span><span class="tag">Polos de Bienestar</span><span class="tag">PYMEs</span></div>
+    </div>
+    <div class="eje-card naranja">
+      <div class="eje-numero">Eje 4</div>
+      <div class="eje-titulo">Desarrollo sustentable</div>
+      <div class="eje-desc">Transición a energías limpias, tecnificación de 200 mil hectáreas de riego en 13 distritos, reciclamiento de agua en 16 entidades, expansión ferroviaria y conectividad verde.</div>
+      <div class="eje-tags"><span class="tag">Energía limpia</span><span class="tag">Agua</span><span class="tag">Tren</span></div>
+    </div>
+  </div>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 24px 0 16px; color: var(--gris-texto);">Ejes Transversales</h3>
+  <div class="grid grid-3">
+    <div class="card card-morado-pastel">
+      <div class="kpi-label">Transversal 1</div>
+      <div class="kpi-value" style="font-size: 22px; line-height: 1.2;">Igualdad sustantiva y derechos de las mujeres</div>
+      <div class="kpi-detail" style="margin-top: 12px;">Sistema Nacional de Cuidados, derechos agrarios para 150 mil mujeres, redes comunitarias de apoyo, SEMUJERES.</div>
+    </div>
+    <div class="card card-azul-pastel">
+      <div class="kpi-label">Transversal 2</div>
+      <div class="kpi-value" style="font-size: 22px; line-height: 1.2;">Innovación pública para el desarrollo tecnológico nacional</div>
+      <div class="kpi-detail" style="margin-top: 12px;">Soberanía tecnológica, IA pública, digitalización de gobierno y servicios.</div>
+    </div>
+    <div class="card card-verde-pastel">
+      <div class="kpi-label">Transversal 3</div>
+      <div class="kpi-value" style="font-size: 22px; line-height: 1.2;">Derechos de pueblos indígenas y afromexicanos</div>
+      <div class="kpi-detail" style="margin-top: 12px;">Planes de Justicia, Planes Integrales de Desarrollo Regional (PIDR), reconocimiento como sujetos colectivos de derecho público.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN ESTATAL -->
+<section class="section" id="estatal">
+  <div class="section-header">
+    <span class="section-eyebrow eyebrow-morado">03 · Marco Estatal</span>
+    <h2>Programa de Gobierno Guanajuato 2024—2030</h2>
+    <p class="section-intro">El "Gobierno de la Gente" de la Gobernadora Libia Dennise García Muñoz Ledo es el primer Programa de Gobierno en México elaborado con apoyo de Inteligencia Artificial, integrando más de 26 mil voces ciudadanas. Está alineado con el Plan Estatal de Desarrollo Visión 2050 y se organiza en seis ejes estratégicos y tres transversales.</p>
+  </div>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 16px 0; color: var(--gris-texto);">Seis Ejes Estratégicos</h3>
+  <div class="grid grid-3">
+    <div class="eje-card">
+      <div class="eje-numero">Eje 1 · Tranquilidad</div>
+      <div class="eje-titulo">Vivir con paz, libertad y seguridad</div>
+      <div class="eje-desc">Prevención de la violencia, acceso a la justicia, cooperación interinstitucional. Reducción de desapariciones (acumuladas 2010—2024) y atención a víctimas.</div>
+      <div class="eje-tags"><span class="tag">Seguridad</span><span class="tag">Prevención</span></div>
+    </div>
+    <div class="eje-card morado">
+      <div class="eje-numero">Eje 2 · Igualdad</div>
+      <div class="eje-titulo">Condiciones justas para todas las personas</div>
+      <div class="eje-desc">Reducción de pobreza multidimensional, igualdad de género, atención a personas con discapacidad, diversidad sexual, adultos mayores, comunidades indígenas.</div>
+      <div class="eje-tags"><span class="tag">Pobreza</span><span class="tag">Género</span><span class="tag">Inclusión</span></div>
+    </div>
+    <div class="eje-card verde">
+      <div class="eje-numero">Eje 3 · Confianza</div>
+      <div class="eje-titulo">Gobierno que escucha, cumple y rinde cuentas</div>
+      <div class="eje-desc">Transparencia, anticorrupción, simplificación de trámites, gobernanza con IA y participación ciudadana digital.</div>
+      <div class="eje-tags"><span class="tag">Transparencia</span><span class="tag">Gob. Digital</span></div>
+    </div>
+    <div class="eje-card">
+      <div class="eje-numero">Eje 4 · Vocación</div>
+      <div class="eje-titulo">Talentos que se forman y transforman</div>
+      <div class="eje-desc">Cobertura en educación inicial, preescolar y media superior. Combate a la deserción escolar. Fomento al deporte, la cultura y la educación artística.</div>
+      <div class="eje-tags"><span class="tag">Educación</span><span class="tag">Cultura</span><span class="tag">Deporte</span></div>
+    </div>
+    <div class="eje-card morado">
+      <div class="eje-numero">Eje 5 · Prosperidad</div>
+      <div class="eje-titulo">Empleo, emprendimiento y bienestar económico</div>
+      <div class="eje-desc">Vocaciones regionales del corredor industrial, turismo en 7 regiones (46 municipios), apoyo a PyMEs, agricultura, fortalecimiento del Bajío.</div>
+      <div class="eje-tags"><span class="tag">PyMEs</span><span class="tag">Turismo</span><span class="tag">Campo</span></div>
+    </div>
+    <div class="eje-card verde">
+      <div class="eje-numero">Eje 6 · Armonía</div>
+      <div class="eje-titulo">Cuidado del agua, el entorno y las comunidades</div>
+      <div class="eje-desc">Atención a la crisis hídrica (8 acuíferos sobreexplotados), reforestación, gestión de residuos, transición energética y ordenamiento territorial.</div>
+      <div class="eje-tags"><span class="tag">Agua</span><span class="tag">Ambiente</span><span class="tag">Territorio</span></div>
+    </div>
+  </div>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 24px 0 16px; color: var(--gris-texto);">Tres Ejes Transversales</h3>
+  <div class="grid grid-3">
+    <div class="card card-morado-pastel"><div class="kpi-label">Transversal A</div><div class="kpi-value" style="font-size: 22px; line-height: 1.2;">Impulso a las Mujeres</div><div class="kpi-detail" style="margin-top: 12px;">Tarjeta Rosa, prevención de violencia de género, igualdad sustantiva.</div></div>
+    <div class="card card-azul-pastel"><div class="kpi-label">Transversal B</div><div class="kpi-value" style="font-size: 22px; line-height: 1.2;">Atención a las Juventudes</div><div class="kpi-detail" style="margin-top: 12px;">Festival Vive Juventud, prevención de violencia escolar, salud mental, oportunidades económicas.</div></div>
+    <div class="card card-verde-pastel"><div class="kpi-label">Transversal C</div><div class="kpi-value" style="font-size: 22px; line-height: 1.2;">Innovación tecnológica y digitalización</div><div class="kpi-detail" style="margin-top: 12px;">Cierre de brecha digital, IA pública, simplificación de trámites, capacitación de servidores públicos.</div></div>
+  </div>
+</section>
+
+<!-- ALINEACIÓN -->
+<section class="section" id="alineacion">
+  <div class="section-header">
+    <span class="section-eyebrow eyebrow-verde">04 · Alineación Estratégica</span>
+    <h2>De los ejes federales a los locales: una sola brújula</h2>
+    <p class="section-intro">Los ejes del PND federal y del Programa de Gobierno de Guanajuato convergen en cinco grandes áreas prioritarias. Esta alineación es clave para identificar fondos concurrentes y oportunidades de proyectos multinivel.</p>
+  </div>
+
+  <div class="card">
+    <div class="alineacion-row">
+      <div class="alineacion-cell"><strong>PND Federal</strong><span>Eje 1 · Gobernanza con justicia</span></div>
+      <div class="alineacion-arrow">→</div>
+      <div class="alineacion-cell"><strong>Guanajuato</strong><span>Eje 1 · Tranquilidad + Eje 3 · Confianza</span></div>
+      <div class="alineacion-arrow">→</div>
+      <div class="alineacion-cell"><strong>Área prioritaria</strong><span>Seguridad ciudadana, justicia, gobierno digital</span></div>
+    </div>
+    <div class="alineacion-row">
+      <div class="alineacion-cell"><strong>PND Federal</strong><span>Eje 2 · Bienestar y humanismo</span></div>
+      <div class="alineacion-arrow">→</div>
+      <div class="alineacion-cell"><strong>Guanajuato</strong><span>Eje 2 · Igualdad + Eje 4 · Vocación</span></div>
+      <div class="alineacion-arrow">→</div>
+      <div class="alineacion-cell"><strong>Área prioritaria</strong><span>Educación, salud, cultura, equidad</span></div>
+    </div>
+    <div class="alineacion-row">
+      <div class="alineacion-cell"><strong>PND Federal</strong><span>Eje 3 · Economía moral y trabajo</span></div>
+      <div class="alineacion-arrow">→</div>
+      <div class="alineacion-cell"><strong>Guanajuato</strong><span>Eje 5 · Prosperidad</span></div>
+      <div class="alineacion-arrow">→</div>
+      <div class="alineacion-cell"><strong>Área prioritaria</strong><span>Empleo, PyMEs, agricultura, turismo</span></div>
+    </div>
+    <div class="alineacion-row">
+      <div class="alineacion-cell"><strong>PND Federal</strong><span>Eje 4 · Desarrollo sustentable</span></div>
+      <div class="alineacion-arrow">→</div>
+      <div class="alineacion-cell"><strong>Guanajuato</strong><span>Eje 6 · Armonía</span></div>
+      <div class="alineacion-arrow">→</div>
+      <div class="alineacion-cell"><strong>Área prioritaria</strong><span>Agua, energía, medio ambiente, cambio climático</span></div>
+    </div>
+    <div class="alineacion-row">
+      <div class="alineacion-cell"><strong>PND Federal</strong><span>Transversales · Mujeres, IA, P. Indígenas</span></div>
+      <div class="alineacion-arrow">→</div>
+      <div class="alineacion-cell"><strong>Guanajuato</strong><span>Transversales · Mujeres, Juventudes, Innovación</span></div>
+      <div class="alineacion-arrow">→</div>
+      <div class="alineacion-cell"><strong>Área prioritaria</strong><span>Inclusión, género, brecha digital, interculturalidad</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ODS -->
+<section class="section" id="ods">
+  <div class="section-header">
+    <span class="section-eyebrow eyebrow-verde">05 · Objetivos de Desarrollo Sostenible</span>
+    <h2>Vinculación con la Agenda 2030 de la ONU</h2>
+    <p class="section-intro">Las áreas prioritarias identificadas se vinculan con 14 de los 17 Objetivos de Desarrollo Sostenible. El Programa Estatal de Turismo de Guanajuato 2025—2030 ya está formalmente alineado con los ODS, y el Plan Municipal Guanajuato 2050 incluye un capítulo específico de cumplimiento.</p>
+  </div>
+
+  <div class="ods-grid">
+    <div class="ods-item"><div class="ods-num ods-1">1</div><div class="ods-name">Fin de la pobreza</div></div>
+    <div class="ods-item"><div class="ods-num ods-2">2</div><div class="ods-name">Hambre cero</div></div>
+    <div class="ods-item"><div class="ods-num ods-3">3</div><div class="ods-name">Salud y bienestar</div></div>
+    <div class="ods-item"><div class="ods-num ods-4">4</div><div class="ods-name">Educación de calidad</div></div>
+    <div class="ods-item"><div class="ods-num ods-5">5</div><div class="ods-name">Igualdad de género</div></div>
+    <div class="ods-item"><div class="ods-num ods-6">6</div><div class="ods-name">Agua limpia y saneamiento</div></div>
+    <div class="ods-item"><div class="ods-num ods-8">8</div><div class="ods-name">Trabajo decente y crecimiento</div></div>
+    <div class="ods-item"><div class="ods-num ods-9">9</div><div class="ods-name">Industria, innovación e infraestructura</div></div>
+    <div class="ods-item"><div class="ods-num ods-10">10</div><div class="ods-name">Reducción de desigualdades</div></div>
+    <div class="ods-item"><div class="ods-num ods-11">11</div><div class="ods-name">Ciudades sostenibles</div></div>
+    <div class="ods-item"><div class="ods-num ods-13">13</div><div class="ods-name">Acción por el clima</div></div>
+    <div class="ods-item"><div class="ods-num ods-15">15</div><div class="ods-name">Vida de ecosistemas terrestres</div></div>
+    <div class="ods-item"><div class="ods-num ods-16">16</div><div class="ods-name">Paz, justicia e instituciones</div></div>
+    <div class="ods-item"><div class="ods-num ods-17">17</div><div class="ods-name">Alianzas para los objetivos</div></div>
+  </div>
+
+  <div class="chart-container" style="margin-top: 24px;">
+    <div class="chart-title">Mapeo cruzado: Áreas prioritarias × ODS principales</div>
+    <div class="chart-subtitle">Las cinco áreas estratégicas resultantes y los ODS con los que se vinculan más estrechamente</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">Educación, cultura, lengua</div>
+        <div class="bar-track"><div class="bar-fill azul" style="width: 92%;">ODS 4 · 5 · 10 · 16</div></div>
+        <div class="bar-value">Alta</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Agua, ambiente, clima</div>
+        <div class="bar-track"><div class="bar-fill verde" style="width: 88%;">ODS 6 · 13 · 15</div></div>
+        <div class="bar-value">Alta</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Empleo, PyMEs, economía social</div>
+        <div class="bar-track"><div class="bar-fill morado" style="width: 85%;">ODS 8 · 9 · 1</div></div>
+        <div class="bar-value">Alta</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Salud, bienestar, género</div>
+        <div class="bar-track"><div class="bar-fill azul" style="width: 80%;">ODS 3 · 5 · 2</div></div>
+        <div class="bar-value">Alta</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Seguridad, justicia, paz</div>
+        <div class="bar-track"><div class="bar-fill morado" style="width: 70%;">ODS 16 · 11</div></div>
+        <div class="bar-value">Media</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Innovación, IA, brecha digital</div>
+        <div class="bar-track"><div class="bar-fill verde" style="width: 72%;">ODS 9 · 4 · 17</div></div>
+        <div class="bar-value">Media</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FONDOS -->
+<section class="section" id="fondos">
+  <div class="section-header">
+    <span class="section-eyebrow eyebrow-azul">06 · Mapeo de Fondos</span>
+    <h2>Convocatorias y organismos que proveen financiamiento</h2>
+    <p class="section-intro">Mapeo panorámico de los principales fondos federales, estatales, internacionales y privados con convocatorias activas o recurrentes para 2026—2027. Los montos son aproximados según información pública.</p>
+  </div>
+
+  <div class="grid grid-4" style="margin-bottom: 24px;">
+    <div class="card card-azul"><div class="kpi-label">Fondos Federales</div><div class="kpi-value">25+</div><div class="kpi-detail">programas y convocatorias</div></div>
+    <div class="card card-morado"><div class="kpi-label">Fondos Estatales GTO</div><div class="kpi-value">10+</div><div class="kpi-detail">programas activos 2026</div></div>
+    <div class="card card-verde"><div class="kpi-label">Fondos Internacionales</div><div class="kpi-value">15+</div><div class="kpi-detail">org. multilaterales y bilaterales</div></div>
+    <div class="card" style="background: #fef3c7; border: none;"><div class="kpi-label" style="color: #ca8a04;">Fondos Privados</div><div class="kpi-value" style="color: #ca8a04;">12+</div><div class="kpi-detail" style="color: #ca8a04;">fundaciones y empresas</div></div>
+  </div>
+
+  <div class="fondos-table">
+    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Fondos Federales (México)</h3>
+    <p style="font-size: 13px; color: var(--gris-texto); margin-bottom: 16px;">Convocatorias 2026 publicadas o recurrentes</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Fondo / Convocatoria</th>
+          <th>Tipo</th>
+          <th>Área temática</th>
+          <th>Monto aprox.</th>
+          <th>Periodo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="fondo-nombre">Convocatoria Nacional de Investigación Científica y Humanística 2026</div><div class="fondo-org">SECIHTI · 3 capítulos</div></td><td><span class="badge badge-fed">Federal</span></td><td>Ciencia, humanidades, IA, agua, soberanía alimentaria, salud</td><td>Hasta $2M MXN/proyecto · 1,900 proyectos</td><td>Marzo 2026</td></tr>
+        <tr><td><div class="fondo-nombre">Becas Nacionales para Estudios de Posgrado 2026</div><div class="fondo-org">SECIHTI</div></td><td><span class="badge badge-fed">Federal</span></td><td>Posgrados en SNP</td><td>Beca mensual + apoyo institucional</td><td>Feb—Nov 2026</td></tr>
+        <tr><td><div class="fondo-nombre">PROBIPI · Bienestar de Pueblos Indígenas</div><div class="fondo-org">INPI</div></td><td><span class="badge badge-fed">Federal</span></td><td>Comunidades indígenas, infraestructura, derechos, cultura</td><td>Hasta 100% del costo · subsidio</td><td>Trimestral 2026</td></tr>
+        <tr><td><div class="fondo-nombre">PAEI · Apoyos a la Educación Indígena</div><div class="fondo-org">INPI</div></td><td><span class="badge badge-fed">Federal</span></td><td>Educación intercultural, lenguas indígenas</td><td>Variable</td><td>Reglas de operación 2026</td></tr>
+        <tr><td><div class="fondo-nombre">Casas de la Mujer Indígena y Afromexicana (CAMIA)</div><div class="fondo-org">INPI</div></td><td><span class="badge badge-fed">Federal</span></td><td>Derechos de mujeres indígenas</td><td>~$28.7M MXN/año total</td><td>Anual</td></tr>
+        <tr><td><div class="fondo-nombre">PACMYC · Apoyo a Culturas Municipales y Comunitarias 2026</div><div class="fondo-org">Secretaría de Cultura</div></td><td><span class="badge badge-fed">Federal</span></td><td>Cultura comunitaria, patrimonio</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">PECDA Guanajuato 2026</div><div class="fondo-org">SC + Instituto Estatal de la Cultura</div></td><td><span class="badge badge-fed">Federal</span></td><td>Creación artística (40 estímulos en última edición)</td><td>$50—120K MXN por estímulo</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Fomento a Proyectos y Coinversiones Culturales 2026</div><div class="fondo-org">Secretaría de Cultura</div></td><td><span class="badge badge-fed">Federal</span></td><td>Proyectos culturales colectivos</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">FOREMOBA 2026 · Restauración de Monumentos</div><div class="fondo-org">Secretaría de Cultura</div></td><td><span class="badge badge-fed">Federal</span></td><td>Patrimonio histórico</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">PROFEST 2026 · Festivales Culturales</div><div class="fondo-org">Secretaría de Cultura</div></td><td><span class="badge badge-fed">Federal</span></td><td>Festivales artísticos</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Plan México · Garantías NAFIN-Bancomext</div><div class="fondo-org">SHCP, NAFIN, Bancomext</div></td><td><span class="badge badge-fed">Federal</span></td><td>MIPYMES en sectores estratégicos</td><td>Hasta 70% garantía · créditos hasta $20M</td><td>2026—2030</td></tr>
+        <tr><td><div class="fondo-nombre">Decreto Nearshoring · Estímulos fiscales</div><div class="fondo-org">SHCP</div></td><td><span class="badge badge-fed">Federal</span></td><td>Inversión productiva, manufactura</td><td>Hasta 91% deducciones · $30 mil M MXN tope</td><td>Hasta 2030</td></tr>
+        <tr><td><div class="fondo-nombre">Créditos FIRA</div><div class="fondo-org">Banco de México</div></td><td><span class="badge badge-fed">Federal</span></td><td>Sector rural, agropecuario, forestal, pesquero</td><td>Hasta $4M MXN · tasa preferencial</td><td>Permanente</td></tr>
+        <tr><td><div class="fondo-nombre">Crédito Pyme Joven (NAFIN)</div><div class="fondo-org">NAFIN</div></td><td><span class="badge badge-fed">Federal</span></td><td>Emprendedores 18—35 años</td><td>$300K — $2.5M MXN</td><td>Permanente</td></tr>
+        <tr><td><div class="fondo-nombre">Programa Jóvenes Construyendo el Futuro</div><div class="fondo-org">STPS</div></td><td><span class="badge badge-fed">Federal</span></td><td>Capacitación laboral juvenil</td><td>Beca mensual</td><td>Permanente</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fondos-table" style="margin-top: 24px;">
+    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Fondos Estatales (Guanajuato)</h3>
+    <p style="font-size: 13px; color: var(--gris-texto); margin-bottom: 16px;">Convocatorias y programas activos 2026</p>
+    <table>
+      <thead>
+        <tr><th>Fondo / Programa</th><th>Tipo</th><th>Área temática</th><th>Monto aprox.</th><th>Periodo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="fondo-nombre">Programa Tocando Corazones 2026</div><div class="fondo-org">SEDESHU · Secretaría del Nuevo Comienzo</div></td><td><span class="badge badge-est">Estatal</span></td><td>OSC y grupos organizados, 4 regiones</td><td>$645M MXN total · 180 OSC beneficiarias</td><td>Marzo y Agosto 2026</td></tr>
+        <tr><td><div class="fondo-nombre">Tarjeta Rosa</div><div class="fondo-org">Gobierno del Estado</div></td><td><span class="badge badge-est">Estatal</span></td><td>Apoyo directo a mujeres</td><td>Apoyo mensual</td><td>2026 (continúa)</td></tr>
+        <tr><td><div class="fondo-nombre">Programa Yo Puedo, Guanajuato Puede</div><div class="fondo-org">SEDESHU</div></td><td><span class="badge badge-est">Estatal</span></td><td>Desarrollo comunitario</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Atención Alimentaria Primeros 1,000 días</div><div class="fondo-org">Gob. Estado / DIF</div></td><td><span class="badge badge-est">Estatal</span></td><td>Nutrición materno-infantil</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Fondo Estatal Atención a NNA Víctimas Indirectas</div><div class="fondo-org">Gob. Estado</div></td><td><span class="badge badge-est">Estatal</span></td><td>Niñas, niños, adolescentes víctimas</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Programa Estatal de Turismo 2025—2030</div><div class="fondo-org">SECTUR Guanajuato</div></td><td><span class="badge badge-est">Estatal</span></td><td>Turismo sostenible 7 regiones, 46 municipios</td><td>Variable · 15 destinos meta</td><td>2025—2030</td></tr>
+        <tr><td><div class="fondo-nombre">Centros GTO Contigo Sí</div><div class="fondo-org">SEDESHU</div></td><td><span class="badge badge-est">Estatal</span></td><td>Desarrollo comunitario, deporte, cultura, juventudes</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Fondo Estatal Reparación Integral DDHH</div><div class="fondo-org">Gob. Estado</div></td><td><span class="badge badge-est">Estatal</span></td><td>Víctimas de violaciones a DDHH</td><td>Variable</td><td>Permanente</td></tr>
+        <tr><td><div class="fondo-nombre">Apoyos del Consejo Estatal Indígena</div><div class="fondo-org">SEDESHU</div></td><td><span class="badge badge-est">Estatal</span></td><td>96 comunidades indígenas, 13 municipios</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Festival Vive Juventud / Programas Juveniles</div><div class="fondo-org">Instituto de las Juventudes GTO</div></td><td><span class="badge badge-est">Estatal</span></td><td>Juventudes 46 municipios</td><td>Variable</td><td>2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fondos-table" style="margin-top: 24px;">
+    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Fondos Internacionales y Multilaterales</h3>
+    <p style="font-size: 13px; color: var(--gris-texto); margin-bottom: 16px;">Organismos con convocatorias abiertas o recurrentes en México 2026</p>
+    <table>
+      <thead>
+        <tr><th>Fondo / Programa</th><th>Tipo</th><th>Área temática</th><th>Monto aprox.</th><th>Periodo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="fondo-nombre">Fondo Internacional para la Diversidad Cultural (FIDC)</div><div class="fondo-org">UNESCO</div></td><td><span class="badge badge-int">Internacional</span></td><td>Industrias culturales, diversidad</td><td>Hasta USD $100,000</td><td>23 mar — 6 may 2026</td></tr>
+        <tr><td><div class="fondo-nombre">EU-LAC Acelerador Social · Global Gateway</div><div class="fondo-org">Unión Europea</div></td><td><span class="badge badge-int">Internacional</span></td><td>Innovación social, OSC</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">México Accelerator Programme (MAP) 2026</div><div class="fondo-org">IKEA Social Entrepreneurship + New Ventures</div></td><td><span class="badge badge-int">Internacional</span></td><td>Emprendimientos sociales</td><td>Capacitación + asistencia técnica</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Fondo L'Oréal para Mujeres</div><div class="fondo-org">Fundación L'Oréal</div></td><td><span class="badge badge-int">Internacional</span></td><td>OSC apoyando mujeres en vulnerabilidad</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Fondo de la Alianza Norteamericana para la Conservación</div><div class="fondo-org">CCA · Tratado T-MEC</div></td><td><span class="badge badge-int">Internacional</span></td><td>Medio ambiente, biodiversidad</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">GEF · Fondo para el Medio Ambiente Mundial</div><div class="fondo-org">GEF · vía SHCP</div></td><td><span class="badge badge-int">Internacional</span></td><td>Cambio climático, biodiversidad, aguas internacionales</td><td>Variable · cofinanciamiento 7:1</td><td>Ciclos de 4 años</td></tr>
+        <tr><td><div class="fondo-nombre">AFCP 2026 · Edición Especial Freedom 250</div><div class="fondo-org">Misión EE.UU. en México</div></td><td><span class="badge badge-int">Internacional</span></td><td>Patrimonio cultural</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Programa de Ayuda Directa (DAP)</div><div class="fondo-org">Embajada Australiana</div></td><td><span class="badge badge-int">Internacional</span></td><td>Proyectos comunitarios pequeños</td><td>Hasta AUD $60K</td><td>Anual</td></tr>
+        <tr><td><div class="fondo-nombre">Fondo Fiduciario ONU · Violencia contra Mujeres</div><div class="fondo-org">ONU Mujeres</div></td><td><span class="badge badge-int">Internacional</span></td><td>Erradicación de violencia de género</td><td>USD $150K—1M</td><td>Anual</td></tr>
+        <tr><td><div class="fondo-nombre">WPHF · Women's Peace & Humanitarian Fund</div><div class="fondo-org">ONU</div></td><td><span class="badge badge-int">Internacional</span></td><td>Mujeres en construcción de paz</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Convocatoria Cooperación Internacional</div><div class="fondo-org">Fundación La Caixa</div></td><td><span class="badge badge-int">Internacional</span></td><td>Educación, salud, emprendimiento en comunidades vulnerables</td><td>EUR €100K—500K</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Premios Frontera del Conocimiento</div><div class="fondo-org">Fundación BBVA</div></td><td><span class="badge badge-int">Internacional</span></td><td>Investigación de excelencia</td><td>EUR €400K por categoría</td><td>Anual</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fondos-table" style="margin-top: 24px;">
+    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Fondos Privados y Filantrópicos en México</h3>
+    <p style="font-size: 13px; color: var(--gris-texto); margin-bottom: 16px;">Fundaciones empresariales y organizaciones de filantropía con convocatorias 2026</p>
+    <table>
+      <thead>
+        <tr><th>Fondo / Programa</th><th>Tipo</th><th>Área temática</th><th>Monto aprox.</th><th>Periodo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="fondo-nombre">Convocatoria Inversión Social 2026</div><div class="fondo-org">Nacional Monte de Piedad</div></td><td><span class="badge badge-priv">Privado</span></td><td>Fortalecimiento de OSC</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Fondo Semillas</div><div class="fondo-org">Fondo Semillas A.C.</div></td><td><span class="badge badge-priv">Privado</span></td><td>Mujeres, personas trans e intersex</td><td>$50K—500K MXN</td><td>Permanente</td></tr>
+        <tr><td><div class="fondo-nombre">Premio Eugenio Garza Sada 2026</div><div class="fondo-org">Eugenio Garza Sada</div></td><td><span class="badge badge-priv">Privado</span></td><td>Compromiso comunitario</td><td>Premio simbólico + visibilidad</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Fondo por mi Planeta</div><div class="fondo-org">Farmacias de Similares · SíMiPlaneta</div></td><td><span class="badge badge-priv">Privado</span></td><td>Medio ambiente</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Repsol Energiza 2026</div><div class="fondo-org">Repsol México</div></td><td><span class="badge badge-priv">Privado</span></td><td>Desarrollo energético sostenible</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Fundación Gonzalo Río Arronte (FGRA)</div><div class="fondo-org">FGRA, I.A.P.</div></td><td><span class="badge badge-priv">Privado</span></td><td>Salud, agua, adicciones</td><td>Variable · grandes proyectos</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Tú Puedes Ayudar 2026</div><div class="fondo-org">Fundación Dibujando un Mañana + SC Johnson</div></td><td><span class="badge badge-priv">Privado</span></td><td>OSC mexicanas</td><td>Variable</td><td>2026</td></tr>
+        <tr><td><div class="fondo-nombre">Fundación Carlos Slim</div><div class="fondo-org">Telmex / Slim</div></td><td><span class="badge badge-priv">Privado</span></td><td>Salud, educación, desarrollo económico</td><td>Variable</td><td>Permanente</td></tr>
+        <tr><td><div class="fondo-nombre">Fundación BBVA México</div><div class="fondo-org">BBVA</div></td><td><span class="badge badge-priv">Privado</span></td><td>Educación, becas, desarrollo comunitario</td><td>Variable</td><td>Permanente</td></tr>
+        <tr><td><div class="fondo-nombre">Fundación Merced</div><div class="fondo-org">Merced</div></td><td><span class="badge badge-priv">Privado</span></td><td>Fortalecimiento institucional de OSC</td><td>Variable</td><td>Permanente</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- BRECHAS Y NECESIDADES -->
+<section class="section" id="brechas">
+  <div class="section-header">
+    <span class="section-eyebrow eyebrow-morado">07 · Áreas no atendidas</span>
+    <h2>Brechas y necesidades insuficientemente atendidas en Guanajuato</h2>
+    <p class="section-intro">Existen áreas críticas que, pese a estar mencionadas en los planes, requieren mayor inversión, focalización territorial o nuevos diseños de intervención. Estas son ventanas de oportunidad para proyectos innovadores.</p>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="brecha-card">
+      <div class="brecha-header">
+        <div class="brecha-titulo">Crisis hídrica y sobreexplotación de acuíferos</div>
+        <span class="brecha-severidad">Crítica</span>
+      </div>
+      <div class="brecha-dato">8 de 20 acuíferos</div>
+      <div class="brecha-desc">El 25% de los acuíferos del estado está sobreexplotado. Casos extremos: Santa María del Río (75%), Laguna Seca (49%), Dr. Mora-San José Iturbide (44%). El 84% del agua subterránea se destina a agroexportación. Niveles de flúor 10 veces sobre el límite OMS en zonas como San José Iturbide y San Miguel de Allende.</div>
+      <div class="brecha-oportunidad">💡 Oportunidad: Proyectos de captación pluvial, ecotecnologías comunitarias, monitoreo ciudadano del agua.</div>
+    </div>
+
+    <div class="brecha-card">
+      <div class="brecha-header">
+        <div class="brecha-titulo">Educación intercultural y lenguas en riesgo</div>
+        <span class="brecha-severidad">Crítica</span>
+      </div>
+      <div class="brecha-dato">14,048 hablantes</div>
+      <div class="brecha-desc">Personas mayores de 3 años hablan alguna lengua indígena en Guanajuato. Otomí (3,239), chichimeca jonaz (2,142), náhuatl (1,264), mazahua (818). Solo 8 personas hablantes confirmadas en plantillas docentes (4 SLP, 4 Comonfort). El chichimeco jonaz se concentra en una sola localidad y enfrenta riesgo de extinción.</div>
+      <div class="brecha-oportunidad">💡 Oportunidad: Proyectos de revitalización lingüística, materiales bilingües, formación de maestros bilingües ñöñhö/eza'r.</div>
+    </div>
+
+    <div class="brecha-card">
+      <div class="brecha-header">
+        <div class="brecha-titulo">Salud mental juvenil y violencia escolar</div>
+        <span class="brecha-severidad">Crítica</span>
+      </div>
+      <div class="brecha-dato">192,923 atenciones</div>
+      <div class="brecha-desc">Atenciones psicológicas y psiquiátricas en GTO durante 2025. La línea 800 290 0024 atendió 3,554 llamadas (48% por ansiedad). ENCODAT 2025: 18.1% de adolescentes mexicanos ha experimentado violencia, 10% presenta malestar psicológico. Detectadas 70,935 personas con padecimientos mentales en zonas de atención prioritaria.</div>
+      <div class="brecha-oportunidad">💡 Oportunidad: Programas escolares preventivos, espacios de escucha activa, formación docente en primeros auxilios psicológicos.</div>
+    </div>
+
+    <div class="brecha-card">
+      <div class="brecha-header">
+        <div class="brecha-titulo">Brecha digital territorial</div>
+        <span class="brecha-severidad">Alta</span>
+      </div>
+      <div class="brecha-dato">Asimetría rural-urbano</div>
+      <div class="brecha-desc">A pesar de avances en digitalización gubernamental e IA pública, las comunidades rurales e indígenas del Norte (Sierra Gorda, San Luis de la Paz, Tierra Blanca) y Sur (Acámbaro, Jerécuaro) carecen de infraestructura suficiente para participar en la economía digital y acceder a trámites en línea.</div>
+      <div class="brecha-oportunidad">💡 Oportunidad: Centros de inclusión digital, formación en IA aplicada para docentes y emprendedores rurales.</div>
+    </div>
+
+    <div class="brecha-card">
+      <div class="brecha-header">
+        <div class="brecha-titulo">Contaminación de cuerpos de agua superficial</div>
+        <span class="brecha-severidad">Crítica</span>
+      </div>
+      <div class="brecha-dato">82% del agua superficial</div>
+      <div class="brecha-desc">El 82% del agua superficial en Guanajuato está contaminada. Los ríos Turbio, Temascatío y Lerma están entre los tres más contaminados del país. Hay 20 espacios naturales considerados emergencias ambientales y 5 pasivos ambientales.</div>
+      <div class="brecha-oportunidad">💡 Oportunidad: Proyectos de saneamiento comunitario, plantas tratadoras descentralizadas, monitoreo ciudadano.</div>
+    </div>
+
+    <div class="brecha-card">
+      <div class="brecha-header">
+        <div class="brecha-titulo">Infraestructura cultural rural</div>
+        <span class="brecha-severidad media">Media-Alta</span>
+      </div>
+      <div class="brecha-dato">Concentración urbana</div>
+      <div class="brecha-desc">La infraestructura cultural se concentra en áreas urbanas (Guanajuato capital, San Miguel de Allende, León). Comunidades rurales y en marginación tienen acceso restringido a servicios culturales. Guanajuato tiene menos centros culturales por habitante que entidades comparables.</div>
+      <div class="brecha-oportunidad">💡 Oportunidad: Centros culturales comunitarios, programas itinerantes, bibliotecas rurales con enfoque intercultural.</div>
+    </div>
+
+    <div class="brecha-card">
+      <div class="brecha-header">
+        <div class="brecha-titulo">Reconocimiento jurídico de pueblos indígenas</div>
+        <span class="brecha-severidad media">Alta</span>
+      </div>
+      <div class="brecha-dato">Plan de Justicia pendiente</div>
+      <div class="brecha-desc">El Plan de Justicia de los Pueblos Chichimeca-Otomí (Éza'r y Hñäñhu) del noreste de Guanajuato y el semidesierto de Querétaro reivindica derechos territoriales, sagrados y reconocimiento como sujetos de derecho público. La implementación operativa local sigue siendo lenta.</div>
+      <div class="brecha-oportunidad">💡 Oportunidad: Acompañamiento jurídico-comunitario, traducción de información pública, fortalecimiento de asambleas.</div>
+    </div>
+
+    <div class="brecha-card">
+      <div class="brecha-header">
+        <div class="brecha-titulo">Empleo digno para juventudes rurales</div>
+        <span class="brecha-severidad media">Alta</span>
+      </div>
+      <div class="brecha-dato">Brain drain</div>
+      <div class="brecha-desc">A pesar del corredor industrial del Bajío y el nearshoring, las juventudes rurales del Norte y Sur del estado enfrentan limitadas oportunidades de empleo de calidad. Fenómeno de migración interna hacia zonas industriales y migración internacional persistente.</div>
+      <div class="brecha-oportunidad">💡 Oportunidad: Programas de retención de talento territorial, emprendimiento social rural, agroindustria con valor agregado.</div>
+    </div>
+
+    <div class="brecha-card">
+      <div class="brecha-header">
+        <div class="brecha-titulo">Cuidados y trabajo de cuidados</div>
+        <span class="brecha-severidad media">Media-Alta</span>
+      </div>
+      <div class="brecha-dato">Sistema en construcción</div>
+      <div class="brecha-desc">El Sistema Nacional de Cuidados es uno de los compromisos del PND 2025—2030 (Compromiso 55). En Guanajuato, el desarrollo institucional de servicios públicos de cuidado para infancia, adultos mayores y personas con discapacidad apenas inicia. Las mujeres siguen asumiendo desproporcionadamente este trabajo no remunerado.</div>
+      <div class="brecha-oportunidad">💡 Oportunidad: Proyectos piloto de centros comunitarios de cuidado, formación de cuidadoras, servicios cooperativos.</div>
+    </div>
+  </div>
+</section>
+
+<!-- OPORTUNIDADES ESTRATÉGICAS -->
+<section class="section" id="oportunidades">
+  <div class="section-header">
+    <span class="section-eyebrow eyebrow-verde">08 · Síntesis estratégica</span>
+    <h2>Cinco rutas de oportunidad para 2026—2027</h2>
+    <p class="section-intro">A partir del cruce entre los ejes del PND federal, el Programa de Gobierno de Guanajuato, los ODS y las brechas detectadas, surgen cinco rutas estratégicas con alta densidad de fondos disponibles y necesidades por atender.</p>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card card-azul">
+      <div class="kpi-label">Ruta 1</div>
+      <div style="font-size: 22px; font-weight: 700; line-height: 1.2; margin: 8px 0;">Educación intercultural y lenguas vivas</div>
+      <p style="font-size: 14px; opacity: 0.92; line-height: 1.6;">Convergencia entre el eje transversal federal de pueblos indígenas, el eje "Vocación" estatal y los ODS 4, 5, 10. Fondos clave: SECIHTI Investigación Humanística, INPI PROBIPI/PAEI, UNESCO FIDC, Cooperación La Caixa, PACMYC.</p>
+      <div style="margin-top: 12px;"><span class="tag" style="background: rgba(255,255,255,0.2); color: white;">ODS 4</span> <span class="tag" style="background: rgba(255,255,255,0.2); color: white;">ODS 5</span> <span class="tag" style="background: rgba(255,255,255,0.2); color: white;">ODS 10</span> <span class="tag" style="background: rgba(255,255,255,0.2); color: white;">ODS 16</span></div>
+    </div>
+
+    <div class="card card-morado">
+      <div class="kpi-label">Ruta 2</div>
+      <div style="font-size: 22px; font-weight: 700; line-height: 1.2; margin: 8px 0;">Agua, ambiente y comunidades resilientes</div>
+      <p style="font-size: 14px; opacity: 0.92; line-height: 1.6;">Atiende uno de los problemas más graves del estado: 8 acuíferos sobreexplotados y 82% de agua superficial contaminada. Fondos clave: SECIHTI Ejes Estratégicos (agua, ecotecnologías, clima), GEF, CCA Norteamérica, Repsol, FGRA, Tocando Corazones.</p>
+      <div style="margin-top: 12px;"><span class="tag" style="background: rgba(255,255,255,0.2); color: white;">ODS 6</span> <span class="tag" style="background: rgba(255,255,255,0.2); color: white;">ODS 13</span> <span class="tag" style="background: rgba(255,255,255,0.2); color: white;">ODS 15</span></div>
+    </div>
+
+    <div class="card card-verde">
+      <div class="kpi-label">Ruta 3</div>
+      <div style="font-size: 22px; font-weight: 700; line-height: 1.2; margin: 8px 0;">Innovación social y cierre de brecha digital</div>
+      <p style="font-size: 14px; opacity: 0.92; line-height: 1.6;">Convergencia con la digitalización de gobierno y la IA pública guanajuatense. Fondos clave: SECIHTI Humanidades Digitales, EU-LAC Acelerador Social, IKEA MAP 2026, Carlos Slim, Plan México (PyMEs tech).</p>
+      <div style="margin-top: 12px;"><span class="tag" style="background: rgba(255,255,255,0.2); color: white;">ODS 9</span> <span class="tag" style="background: rgba(255,255,255,0.2); color: white;">ODS 4</span> <span class="tag" style="background: rgba(255,255,255,0.2); color: white;">ODS 17</span></div>
+    </div>
+
+    <div class="card card-azul-pastel">
+      <div class="kpi-label">Ruta 4</div>
+      <div style="font-size: 22px; font-weight: 700; line-height: 1.2; margin: 8px 0; color: var(--azul);">Salud mental, prevención y bienestar juvenil</div>
+      <p style="font-size: 14px; line-height: 1.6; color: var(--azul);">Tema crítico ascendente en la agenda nacional. Fondos clave: SECIHTI (humanidades, ciencias sociales), Tocando Corazones, FGRA, Fondo Semillas, ONU Mujeres, La Caixa, programas estatales de juventudes.</p>
+      <div style="margin-top: 12px;"><span class="tag">ODS 3</span> <span class="tag">ODS 5</span> <span class="tag">ODS 16</span></div>
+    </div>
+
+    <div class="card card-morado-pastel">
+      <div class="kpi-label">Ruta 5</div>
+      <div style="font-size: 22px; font-weight: 700; line-height: 1.2; margin: 8px 0; color: var(--morado);">Economía social, retención de talento territorial</div>
+      <p style="font-size: 14px; line-height: 1.6; color: var(--morado);">Atiende el brain drain rural y la concentración del nearshoring en el corredor industrial. Fondos clave: Plan México (NAFIN, Bancomext), FIRA, Crédito Pyme Joven, IKEA MAP, Eugenio Garza Sada, Fondo Semillas.</p>
+      <div style="margin-top: 12px;"><span class="tag">ODS 8</span> <span class="tag">ODS 1</span> <span class="tag">ODS 10</span></div>
+    </div>
+
+    <div class="card card-verde-pastel">
+      <div class="kpi-label">Ruta 6 — Bonus</div>
+      <div style="font-size: 22px; font-weight: 700; line-height: 1.2; margin: 8px 0; color: var(--verde);">Cuidados, género y comunidades empáticas</div>
+      <p style="font-size: 14px; line-height: 1.6; color: var(--verde);">Aprovecha el impulso del Sistema Nacional de Cuidados (Compromiso 55 PND) y la transversalidad de género. Fondos clave: ONU Mujeres, Fondo Semillas, L'Oréal, WPHF, Tarjeta Rosa estatal, Tocando Corazones.</p>
+      <div style="margin-top: 12px;"><span class="tag">ODS 5</span> <span class="tag">ODS 3</span> <span class="tag">ODS 8</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCIAS -->
+<section class="section" id="referencias">
+  <div class="section-header">
+    <span class="section-eyebrow eyebrow-azul">09 · Fuentes consultadas</span>
+    <h2>Referencias bibliográficas</h2>
+    <p class="section-intro">Listado completo de fuentes consultadas para la elaboración de este reporte, organizadas por categoría y formateadas según las normas APA 7ª edición. Los enlaces directos permiten acceder a los documentos originales.</p>
+  </div>
+
+  <div class="ref-nota">
+    <strong>Nota metodológica:</strong> Las referencias siguen el formato de la American Psychological Association (APA), 7ª edición. Para documentos institucionales sin autoría individual, se cita a la institución como autor corporativo. Las fechas de publicación corresponden a los documentos originales; las fechas de consulta son de abril de 2026.
+  </div>
+
+  <!-- DOCUMENTOS GUBERNAMENTALES FEDERALES -->
+  <div class="ref-categoria">
+    <div class="ref-categoria-titulo">Documentos gubernamentales federales (México)</div>
+    <ol class="ref-list">
+      <li>BBVA Research. (2025, 26 de mayo). <em>México: Sostenibilidad ambiental en el Plan Nacional de Desarrollo 2025-2030: un análisis</em>. <a href="https://www.bbvaresearch.com/publicaciones/mexico-sostenibilidad-ambiental-en-el-plan-nacional-de-desarrollo-2025-2030-un-analisis/" target="_blank" rel="noopener noreferrer">https://www.bbvaresearch.com/publicaciones/mexico-sostenibilidad-ambiental-en-el-plan-nacional-de-desarrollo-2025-2030-un-analisis/</a></li>
+
+      <li>Centro de Investigación Económica y Presupuestaria. (2025). <em>Plan México y Decretos de Relocalización: Efecto en los gastos fiscales y la Inversión Extranjera Directa</em>. CIEP. <a href="https://ciep.mx/plan-mexico-y-decretos-de-relocalizacion-efecto-en-los-gastos-fiscales-y-la-inversion-extranjera-directa/" target="_blank" rel="noopener noreferrer">https://ciep.mx/plan-mexico-y-decretos-de-relocalizacion-efecto-en-los-gastos-fiscales-y-la-inversion-extranjera-directa/</a></li>
+
+      <li>Diario Oficial de la Federación. (2025, 15 de abril). <em>Plan Nacional de Desarrollo 2025-2030</em>. Gobierno de México. <a href="https://www.snieg.mx/Documentos/Programas/PND_2025-2030.pdf" target="_blank" rel="noopener noreferrer">https://www.snieg.mx/Documentos/Programas/PND_2025-2030.pdf</a></li>
+
+      <li>Diario Oficial de la Federación. (2025, 3 de septiembre). <em>Programa Sectorial de Gobernación 2025-2030</em>. Secretaría de Gobernación. <a href="https://dof.gob.mx/2025/SEGOB/PSSEGOB_2025-2030.pdf" target="_blank" rel="noopener noreferrer">https://dof.gob.mx/2025/SEGOB/PSSEGOB_2025-2030.pdf</a></li>
+
+      <li>Instituto Nacional de Estadística y Geografía. (2026). <em>Encuesta Nacional de Seguridad Pública Urbana (ENSU). Primer trimestre de 2026</em>. INEGI. <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ensu/ENSU2026_04_RR.pdf" target="_blank" rel="noopener noreferrer">https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ensu/ENSU2026_04_RR.pdf</a></li>
+
+      <li>Instituto Nacional de los Pueblos Indígenas. (2024). <em>Plan de Justicia de los Pueblos Chichimeca-Otomí (Éza'r y Hñäñhu) del noreste de Guanajuato y del semidesierto de Querétaro</em>. INPI. <a href="https://planesjusticia.inpi.gob.mx/wp-content/uploads/2024/07/13-plan-de-justicia-de-los-pueblos-chichimeca-otomi-del-noreste-de-guanajuato-y-del-semidesierto-de-queretaro.pdf" target="_blank" rel="noopener noreferrer">https://planesjusticia.inpi.gob.mx/wp-content/uploads/2024/07/13-plan-de-justicia-de-los-pueblos-chichimeca-otomi-del-noreste-de-guanajuato-y-del-semidesierto-de-queretaro.pdf</a></li>
+
+      <li>Instituto Nacional de los Pueblos Indígenas. (2025). <em>Programa para el Bienestar Integral de los Pueblos Indígenas (PROBIPI). Reglas de Operación 2026</em>. Gobierno de México. <a href="https://www.gob.mx/inpi/acciones-y-programas/programa-para-el-bienestar-integral-de-los-pueblos-indigenas-probipi" target="_blank" rel="noopener noreferrer">https://www.gob.mx/inpi/acciones-y-programas/programa-para-el-bienestar-integral-de-los-pueblos-indigenas-probipi</a></li>
+
+      <li>Instituto Nacional de los Pueblos Indígenas. (2025). <em>Trámites en línea INPI</em>. Gobierno de México. <a href="https://tramites.inpi.gob.mx/" target="_blank" rel="noopener noreferrer">https://tramites.inpi.gob.mx/</a></li>
+
+      <li>Plan México. (2025). <em>Estrategia Nacional de Industrialización y Prosperidad Compartida</em>. Gobierno de México. <a href="https://www.planmexico.gob.mx/" target="_blank" rel="noopener noreferrer">https://www.planmexico.gob.mx/</a></li>
+
+      <li>Presidencia de la República. (2025). <em>Plan Nacional de Desarrollo 2025-2030</em>. Gobierno de México. <a href="https://www.gob.mx/presidencia/documentos/plan-nacional-de-desarrollo-2025-2030-391771" target="_blank" rel="noopener noreferrer">https://www.gob.mx/presidencia/documentos/plan-nacional-de-desarrollo-2025-2030-391771</a></li>
+
+      <li>Secretaría de Ciencia, Humanidades, Tecnología e Innovación. (2026). <em>Convocatoria Nacional de Investigación Científica y Humanística 2026</em>. SECIHTI. <a href="https://secihti.mx/convocatorias/" target="_blank" rel="noopener noreferrer">https://secihti.mx/convocatorias/</a></li>
+
+      <li>Secretaría de Hacienda y Crédito Público. (2025). <em>Fondos de financiamiento climático y ambiental</em>. Gobierno de México. <a href="https://www.finanzassostenibles.hacienda.gob.mx/es/finanzassostenibles/fondos" target="_blank" rel="noopener noreferrer">https://www.finanzassostenibles.hacienda.gob.mx/es/finanzassostenibles/fondos</a></li>
+    </ol>
+  </div>
+
+  <!-- DOCUMENTOS GOBIERNO ESTATAL GUANAJUATO -->
+  <div class="ref-categoria">
+    <div class="ref-categoria-titulo morado">Documentos del Gobierno del Estado de Guanajuato</div>
+    <ol class="ref-list">
+      <li>Boletines Dependencias del Gobierno de Guanajuato. (2025, 13 de febrero). <em>Guanajuato hará historia con el primer Programa de Gobierno realizado con IA</em>. Gobierno de Guanajuato. <a href="https://boletines.guanajuato.gob.mx/2025/02/13/guanajuato-hara-historia-con-el-primer-programa-de-gobierno-realizado-con-ia/" target="_blank" rel="noopener noreferrer">https://boletines.guanajuato.gob.mx/2025/02/13/guanajuato-hara-historia-con-el-primer-programa-de-gobierno-realizado-con-ia/</a></li>
+
+      <li>Boletines Dependencias del Gobierno de Guanajuato. (2025, 20 de febrero). <em>Celebrará Guanajuato a las lenguas maternas</em>. Gobierno de Guanajuato. <a href="https://boletines.guanajuato.gob.mx/2025/02/20/celebrara-guanajuato-a-las-lenguas-maternas/" target="_blank" rel="noopener noreferrer">https://boletines.guanajuato.gob.mx/2025/02/20/celebrara-guanajuato-a-las-lenguas-maternas/</a></li>
+
+      <li>Boletines Dependencias del Gobierno de Guanajuato. (2025, 10 de octubre). <em>SSG atiende 192,923 atenciones psicológicas y de psiquiatría este 2025</em>. Gobierno de Guanajuato. <a href="https://boletines.guanajuato.gob.mx/2025/10/10/ssg-atiende-192923-atenciones-psicologicas-y-de-psiquiatria-este-2025-y-mas-de-3-mil-atenciones-telefonicas-de-salud-mental/" target="_blank" rel="noopener noreferrer">https://boletines.guanajuato.gob.mx/2025/10/10/ssg-atiende-192923-atenciones-psicologicas-y-de-psiquiatria-este-2025-y-mas-de-3-mil-atenciones-telefonicas-de-salud-mental/</a></li>
+
+      <li>Boletines Dependencias del Gobierno de Guanajuato. (2026, 2 de enero). <em>Así se promocionará a Guanajuato en el Gobierno de la Gente con el Programa Estatal de Turismo 2025–2030</em>. Gobierno de Guanajuato. <a href="https://boletines.guanajuato.gob.mx/2026/01/02/asi-se-promocionara-a-guanajuato-en-el-gobierno-de-la-gente-con-el-programa-estatal-de-turismo-2025-2030/" target="_blank" rel="noopener noreferrer">https://boletines.guanajuato.gob.mx/2026/01/02/asi-se-promocionara-a-guanajuato-en-el-gobierno-de-la-gente-con-el-programa-estatal-de-turismo-2025-2030/</a></li>
+
+      <li>Comisión Estatal del Agua de Guanajuato. (2025). <em>Consumo de Agua Urbano per cápita</em>. Secretaría de Medio Ambiente y Ordenamiento Territorial. <a href="https://smaot.guanajuato.gob.mx/sitio/micro/siaseg/a01estado.html" target="_blank" rel="noopener noreferrer">https://smaot.guanajuato.gob.mx/sitio/micro/siaseg/a01estado.html</a></li>
+
+      <li>Guanajuato Inteligente. (2025). <em>Ejes Estratégicos · Programa de Gobierno 2024-2030</em>. Gobierno de Guanajuato. <a href="https://guanajuatointeligente.com/ejes-estrategicos/" target="_blank" rel="noopener noreferrer">https://guanajuatointeligente.com/ejes-estrategicos/</a></li>
+
+      <li>Instituto de Planeación, Estadística y Geografía del Estado de Guanajuato. (2025). <em>Programa de Gobierno 2024-2030. Diagnóstico Estatal</em>. IPLANEG. <a href="https://iplaneg.guanajuato.gob.mx/wp-content/uploads/03-2.05-Diagnostico-Programa-de-Gobierno-2024-2030-_Diagnostico-Estatal-2025_.pdf" target="_blank" rel="noopener noreferrer">https://iplaneg.guanajuato.gob.mx/wp-content/uploads/03-2.05-Diagnostico-Programa-de-Gobierno-2024-2030-_Diagnostico-Estatal-2025_.pdf</a></li>
+
+      <li>Instituto de Planeación, Estadística y Geografía del Estado de Guanajuato. (2025). <em>Programa de Gobierno 2024-2030</em>. IPLANEG. <a href="https://iplaneg.guanajuato.gob.mx/programagobierno24-30/" target="_blank" rel="noopener noreferrer">https://iplaneg.guanajuato.gob.mx/programagobierno24-30/</a></li>
+
+      <li>Instituto de Planeación, Estadística y Geografía del Estado de Guanajuato. (2025). <em>Programa Estatal para la Prevención Social de la Violencia y la Delincuencia 2025-2030</em>. IPLANEG. <a href="https://iplaneg.guanajuato.gob.mx/seieg/wp-content/uploads/2025/11/PE-Prevencion-Social-Violencia-Delincuencia-2025_2030.pdf" target="_blank" rel="noopener noreferrer">https://iplaneg.guanajuato.gob.mx/seieg/wp-content/uploads/2025/11/PE-Prevencion-Social-Violencia-Delincuencia-2025_2030.pdf</a></li>
+
+      <li>Municipio de Guanajuato. (2025). <em>Plan Municipal de Desarrollo Guanajuato 2050</em>. Ayuntamiento de Guanajuato. <a href="https://www.guanajuatocapital.gob.mx/wp-content/uploads/2025/01/4.-Plan-Municipal-de-Desarrollo-Guanajuato-2050.-Version-ajustada-a-informe-de-IPLANEG.pdf" target="_blank" rel="noopener noreferrer">https://www.guanajuatocapital.gob.mx/wp-content/uploads/2025/01/4.-Plan-Municipal-de-Desarrollo-Guanajuato-2050.-Version-ajustada-a-informe-de-IPLANEG.pdf</a></li>
+
+      <li>Observatorio Guanajuato. (2025). <em>Índice de marginación</em>. IPLANEG. <a href="https://observatorio2.guanajuato.gob.mx/indicador/583" target="_blank" rel="noopener noreferrer">https://observatorio2.guanajuato.gob.mx/indicador/583</a></li>
+
+      <li>Portal de Información Social del Estado de Guanajuato. (2025). <em>Plan Estatal de Desarrollo GTO 2050</em>. Gobierno de Guanajuato. <a href="https://portalsocial.guanajuato.gob.mx/index.php/documento/plan-estatal-de-desarrollo-gto-2050" target="_blank" rel="noopener noreferrer">https://portalsocial.guanajuato.gob.mx/index.php/documento/plan-estatal-de-desarrollo-gto-2050</a></li>
+
+      <li>Portal de Información Social del Estado de Guanajuato. (2026). <em>Informe Anual sobre la Situación de Pobreza y Rezago Social en Entidades, Municipios y Demarcaciones Territoriales</em>. Secretaría de Bienestar. <a href="https://portalsocial.guanajuato.gob.mx/sites/default/files/documentos/2026_BIENESTAR_informe_anual_situaci%C3%B3n_pobreza_rezago_social_entidades_municipios_demarcaciones_territoriales_20260130.pdf" target="_blank" rel="noopener noreferrer">https://portalsocial.guanajuato.gob.mx/sites/default/files/documentos/2026_BIENESTAR_informe_anual_situaci%C3%B3n_pobreza_rezago_social_entidades_municipios_demarcaciones_territoriales_20260130.pdf</a></li>
+
+      <li>Portal de Información Social del Estado de Guanajuato. (2025). <em>Programas Sociales Estatales</em>. Gobierno de Guanajuato. <a href="https://portalsocial.guanajuato.gob.mx/programas-sociales" target="_blank" rel="noopener noreferrer">https://portalsocial.guanajuato.gob.mx/programas-sociales</a></li>
+
+      <li>Secretaría de Desarrollo Social y Humano. (2025). <em>Padrón de Pueblos y Comunidades Indígenas del Estado de Guanajuato</em>. SEDESHU. <a href="https://desarrollosocial.guanajuato.gob.mx/files/indigenas/padron_de_pueblos_y_comunidades_Indigenas_del_estado_de_guanajuato.pdf" target="_blank" rel="noopener noreferrer">https://desarrollosocial.guanajuato.gob.mx/files/indigenas/padron_de_pueblos_y_comunidades_Indigenas_del_estado_de_guanajuato.pdf</a></li>
+    </ol>
+  </div>
+
+  <!-- ORGANISMOS INTERNACIONALES Y FONDOS -->
+  <div class="ref-categoria">
+    <div class="ref-categoria-titulo verde">Organismos internacionales y fondos multilaterales</div>
+    <ol class="ref-list">
+      <li>Difusión Con Causa. (2026). <em>Convocatorias internacionales y nacionales para proyectos sociales</em>. <a href="https://difusionconcausa.com/convocatorias/" target="_blank" rel="noopener noreferrer">https://difusionconcausa.com/convocatorias/</a></li>
+
+      <li>Fundación La Caixa. (2026). <em>Convocatoria Social Cooperación Internacional 2026</em>. <a href="https://fundacionlacaixa.org/es/convocatorias-sociales-cooperacion-internacional" target="_blank" rel="noopener noreferrer">https://fundacionlacaixa.org/es/convocatorias-sociales-cooperacion-internacional</a></li>
+
+      <li>Instituto Nacional de Antropología e Historia. (2026). <em>Convocatorias - Unidad de Procuración de Fondos</em>. INAH. <a href="https://procuraciondefondos.inah.gob.mx/publico/convocatorias.php" target="_blank" rel="noopener noreferrer">https://procuraciondefondos.inah.gob.mx/publico/convocatorias.php</a></li>
+
+      <li>Mercociudades. (2026). <em>Oportunidades y convocatorias internacionales</em>. Red de Mercociudades. <a href="https://sursurmercociudades.org/oportunidades/" target="_blank" rel="noopener noreferrer">https://sursurmercociudades.org/oportunidades/</a></li>
+
+      <li>Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura. (2026). <em>Fondo Internacional para la Diversidad Cultural. Convocatoria de solicitudes de financiación 2026</em>. UNESCO. <a href="https://www.unesco.org/creativity/es/ifcd/apply-funding" target="_blank" rel="noopener noreferrer">https://www.unesco.org/creativity/es/ifcd/apply-funding</a></li>
+
+      <li>Red de Cooperación Internacional para el Desarrollo. (2026). <em>Convocatorias y oportunidades</em>. RECID. <a href="https://re-cid.org/convocatoria-y-oportunidades/" target="_blank" rel="noopener noreferrer">https://re-cid.org/convocatoria-y-oportunidades/</a></li>
+    </ol>
+  </div>
+
+  <!-- DATOS, INVESTIGACIÓN ACADÉMICA Y MEDIOS -->
+  <div class="ref-categoria">
+    <div class="ref-categoria-titulo naranja">Investigación académica, datos y medios especializados</div>
+    <ol class="ref-list">
+      <li>Agua.org.mx. (2025, 7 de octubre). <em>Los acuíferos de México en crisis: la sobreexplotación y la escasez atentan contra estos reservorios ocultos de agua</em>. <a href="https://agua.org.mx/mexico-los-acuiferos-de-mexico-en-crisis-la-sobreexplotacion-y-la-escasez-atentan-contra-estos-reservorios-ocultos-de-agua-noticias-ambientales/" target="_blank" rel="noopener noreferrer">https://agua.org.mx/mexico-los-acuiferos-de-mexico-en-crisis-la-sobreexplotacion-y-la-escasez-atentan-contra-estos-reservorios-ocultos-de-agua-noticias-ambientales/</a></li>
+
+      <li>Consejo Nacional de Evaluación de la Política de Desarrollo Social. (2020). <em>Informe de pobreza y evaluación 2020. Guanajuato</em>. CONEVAL. <a href="https://www.coneval.org.mx/coordinacion/entidades/Documents/Informes_de_pobreza_y_evaluacion_2020_Documentos/Informe_Guanajuato_2020.pdf" target="_blank" rel="noopener noreferrer">https://www.coneval.org.mx/coordinacion/entidades/Documents/Informes_de_pobreza_y_evaluacion_2020_Documentos/Informe_Guanajuato_2020.pdf</a></li>
+
+      <li>Consejo Nacional de Evaluación de la Política de Desarrollo Social. (2025). <em>Estadísticas de pobreza en Guanajuato</em>. CONEVAL. <a href="https://www.coneval.org.mx/coordinacion/entidades/Guanajuato/Paginas/principal.aspx" target="_blank" rel="noopener noreferrer">https://www.coneval.org.mx/coordinacion/entidades/Guanajuato/Paginas/principal.aspx</a></li>
+
+      <li>El Pípila. (2026, 12 de marzo). <em>Salud Mental en Guanajuato: Estrategias y Resultados 2025-2026</em>. <a href="https://elpipila.mx/salud-mental-guanajuato/" target="_blank" rel="noopener noreferrer">https://elpipila.mx/salud-mental-guanajuato/</a></li>
+
+      <li>El Universal. (2026, 26 de febrero). <em>Secihti lanza convocatoria para investigadores de ciencias y humanidades</em>. <a href="https://www.eluniversal.com.mx/ciencia-y-salud/secihti-lanza-convocatoria-para-investigadores-de-ciencias-y-humanidades/" target="_blank" rel="noopener noreferrer">https://www.eluniversal.com.mx/ciencia-y-salud/secihti-lanza-convocatoria-para-investigadores-de-ciencias-y-humanidades/</a></li>
+
+      <li>El Imparcial. (2026, 5 de febrero). <em>Mientras el mundo reubica fábricas y capital, el norte de México ya concentra casi 40 mil millones de dólares en nuevas inversiones privadas rumbo a 2026</em>. <a href="https://www.elimparcial.com/mexico/2026/02/05/mientras-el-mundo-reubica-fabricas-y-capital-el-norte-de-mexico-ya-concentra-casi-40-mil-millones-de-dolares-en-nuevas-inversiones-privadas-rumbo-a-2026/" target="_blank" rel="noopener noreferrer">https://www.elimparcial.com/mexico/2026/02/05/mientras-el-mundo-reubica-fabricas-y-capital-el-norte-de-mexico-ya-concentra-casi-40-mil-millones-de-dolares-en-nuevas-inversiones-privadas-rumbo-a-2026/</a></li>
+
+      <li>Excélsior. (2024, 22 de marzo). <em>Sobreexplotación seca los acuíferos; aumentó 256% en los últimos 50 años</em>. <a href="https://www.excelsior.com.mx/nacional/sobreexplotacion-seca-los-acuiferos-aumento-256-en-los-ultimos-50-anos/1642501" target="_blank" rel="noopener noreferrer">https://www.excelsior.com.mx/nacional/sobreexplotacion-seca-los-acuiferos-aumento-256-en-los-ultimos-50-anos/1642501</a></li>
+
+      <li>Infobae. (2025, 3 de enero). <em>Plan Nacional de Desarrollo 2025-2030: qué es, cuáles son los principios y cuáles son las fechas para participar</em>. <a href="https://www.infobae.com/mexico/2025/01/03/plan-nacional-de-desarrollo-2025-2030-que-es-cuales-son-los-principios-y-cuales-son-las-fechas-para-participar/" target="_blank" rel="noopener noreferrer">https://www.infobae.com/mexico/2025/01/03/plan-nacional-de-desarrollo-2025-2030-que-es-cuales-son-los-principios-y-cuales-son-las-fechas-para-participar/</a></li>
+
+      <li>Infobae. (2026, 4 de febrero). <em>Plan México 2026 prevé inversiones por 5.6 billones de pesos durante sexenio de Claudia Sheinbaum</em>. <a href="https://www.infobae.com/mexico/2026/02/04/plan-mexico-2026-preve-inversiones-por-56-billones-de-pesos-durante-sexenio-de-claudia-sheinbaum/" target="_blank" rel="noopener noreferrer">https://www.infobae.com/mexico/2026/02/04/plan-mexico-2026-preve-inversiones-por-56-billones-de-pesos-durante-sexenio-de-claudia-sheinbaum/</a></li>
+
+      <li>Kuali. (2025). <em>Lenguas indígenas en Guanajuato</em>. <a href="https://kuali.com.mx/portal/lenguas-indigenas-en-guanajuato/" target="_blank" rel="noopener noreferrer">https://kuali.com.mx/portal/lenguas-indigenas-en-guanajuato/</a></li>
+
+      <li>La Silla Rota. (2026, 20 de enero). <em>¿Cuáles son las 94 comunidades indígenas de Guanajuato?</em> <a href="https://lasillarota.com/guanajuato/estado/2026/1/20/cuales-son-las-94-comunidades-indigenas-de-guanajuato-580982.html" target="_blank" rel="noopener noreferrer">https://lasillarota.com/guanajuato/estado/2026/1/20/cuales-son-las-94-comunidades-indigenas-de-guanajuato-580982.html</a></li>
+
+      <li>Líder Empresarial. (2025, 14 de febrero). <em>Guanajuato lanza su primer Programa de Gobierno con IA</em>. <a href="https://www.liderempresarial.com/guanajuato-lanza-su-primer-programa-de-gobierno-con-ia/" target="_blank" rel="noopener noreferrer">https://www.liderempresarial.com/guanajuato-lanza-su-primer-programa-de-gobierno-con-ia/</a></li>
+
+      <li>Producciones IMER. (2025). <em>Plan Nacional de Desarrollo 2025-2030; orientación de políticas públicas para el bienestar social</em>. Instituto Mexicano de la Radio. <a href="https://www.imer.mx/programas/plan-nacional-de-desarrollo-2025-2030-orientacion-de-politicas-publicas-para-el-bienestar-social/" target="_blank" rel="noopener noreferrer">https://www.imer.mx/programas/plan-nacional-de-desarrollo-2025-2030-orientacion-de-politicas-publicas-para-el-bienestar-social/</a></li>
+
+      <li>Proceso. (2026, 25 de febrero). <em>Secihti lanza convocatoria nacional de apoyos para investigación científica y humanística</em>. <a href="https://www.proceso.com.mx/nacional/2026/2/25/secihti-lanza-convocatoria-nacional-de-apoyos-para-investigacion-cientifica-humanistica-369139.html" target="_blank" rel="noopener noreferrer">https://www.proceso.com.mx/nacional/2026/2/25/secihti-lanza-convocatoria-nacional-de-apoyos-para-investigacion-cientifica-humanistica-369139.html</a></li>
+
+      <li>Soy Universitario. (2026, 2 de marzo). <em>Secihti lanza Convocatoria Nacional de Investigación Científica y Humanística 2026</em>. <a href="https://soyuniversitario.com/secihti-lanza-convocatoria-nacional-de-investigacion-cientifica-y-humanistica-2026/" target="_blank" rel="noopener noreferrer">https://soyuniversitario.com/secihti-lanza-convocatoria-nacional-de-investigacion-cientifica-y-humanistica-2026/</a></li>
+
+      <li>TV Guanajuato. (2025, 26 de marzo). <em>¿Guanajuato está preparado para enfrentar la crisis hídrica que se presenta?</em> <a href="https://tvguanajuato.com/municipios/guanajuato-esta-preparado-para-enfrentar-la-crisis-hidrica-que-se-presenta/" target="_blank" rel="noopener noreferrer">https://tvguanajuato.com/municipios/guanajuato-esta-preparado-para-enfrentar-la-crisis-hidrica-que-se-presenta/</a></li>
+
+      <li>Universidad de Guadalajara, Centro Universitario de Ciencias de la Salud. (2026). <em>Convocatoria Nacional de Investigación Científica y Humanística 2026</em>. <a href="https://www.cucs.udg.mx/investigacion/apoyo-institucional/convocatorias-SECIHTI-2026" target="_blank" rel="noopener noreferrer">https://www.cucs.udg.mx/investigacion/apoyo-institucional/convocatorias-SECIHTI-2026</a></li>
+
+      <li>Universidad de Guanajuato. (2025, 20 de agosto). <em>Tesoros de Guanajuato: Sus pueblos indígenas y su riqueza cultural</em>. eUGreka. <a href="https://www.ugto.mx/investigacionyposgrado/eugreka/index.php/contribuciones/591-tesoros-de-guanajuato-2" target="_blank" rel="noopener noreferrer">https://www.ugto.mx/investigacionyposgrado/eugreka/index.php/contribuciones/591-tesoros-de-guanajuato-2</a></li>
+
+      <li>Vice. (2024, 31 de julio). <em>Los dientes que revelan la crisis del agua en Guanajuato</em>. <a href="https://www.vice.com/es/article/los-dientes-que-revelan-la-crisis-del-agua-en-guanajuato/" target="_blank" rel="noopener noreferrer">https://www.vice.com/es/article/los-dientes-que-revelan-la-crisis-del-agua-en-guanajuato/</a></li>
+
+      <li>Zona Franca. (2024, 19 de agosto). <em>Sequía y acuíferos sobreexplotados empeoran la contaminación en Guanajuato</em>. <a href="https://zonafranca.mx/politica-sociedad/sequia-y-acuiferos-sobreexplorados-empeoran-la-contaminacion-en-guanajuato/" target="_blank" rel="noopener noreferrer">https://zonafranca.mx/politica-sociedad/sequia-y-acuiferos-sobreexplorados-empeoran-la-contaminacion-en-guanajuato/</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section" id="contacto">
+  <div class="section-header">
+    <span class="section-eyebrow eyebrow-morado">10 · Contacto</span>
+    <h2>Sobre la autora</h2>
+    <p class="section-intro">Este reporte fue elaborado como herramienta de divulgación para orientar el diseño y financiamiento de proyectos con impacto social, educativo y territorial en Guanajuato.</p>
+  </div>
+
+  <div class="contacto-card">
+    <div class="contacto-content">
+      <div class="contacto-perfil">
+        <h3>Alejandra Rubio López</h3>
+        <div class="contacto-rol">Diseñadora Estratégica · Docente Intercultural</div>
+        <div class="contacto-institucion">Universidad Intercultural del Estado de Guanajuato (UIEG)</div>
+        <div class="contacto-meta">
+          Documento desarrollado con el apoyo de herramientas de IA de Claude (Anthropic) como complemento al trabajo de investigación, curaduría de fuentes y análisis estratégico.<br><br>
+          <strong>Elaborado en abril de 2026</strong>
+        </div>
+      </div>
+
+      <div class="contacto-datos">
+        <div class="contacto-item">
+          <div class="contacto-icono">📱</div>
+          <div>
+            <div class="contacto-info-label">Celular</div>
+            <div class="contacto-info-valor"><a href="tel:+524122020320">412 202 0320</a></div>
+          </div>
+        </div>
+
+        <div class="contacto-item">
+          <div class="contacto-icono">✉️</div>
+          <div>
+            <div class="contacto-info-label">Correo institucional</div>
+            <div class="contacto-info-valor"><a href="mailto:alejandra.rubio@uigto.edu.mx">alejandra.rubio@uigto.edu.mx</a></div>
+          </div>
+        </div>
+
+        <div class="contacto-item">
+          <div class="contacto-icono">🏛️</div>
+          <div>
+            <div class="contacto-info-label">Adscripción</div>
+            <div class="contacto-info-valor">UIEG · Guanajuato, México</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <h3>Documento de divulgación</h3>
+  <p>Este reporte sintetiza información pública de fuentes oficiales: PND 2025-2030 (DOF, abril 2025), Programa de Gobierno Guanajuato 2024-2030 (IPLANEG), Plan México 2024-2030 (Presidencia), SECIHTI, INPI, SEDESHU, Secretaría de Cultura, INEGI, CONEVAL, CONAPO, UNESCO, BID y otras fuentes citadas.</p>
+  <div class="footer-meta">Elaboración: abril 2026 · Documento orientado a divulgación amplia para múltiples audiencias · Mapeo panorámico no exhaustivo</div>
+</div>
+
+</div>
+</body>
+</html>
